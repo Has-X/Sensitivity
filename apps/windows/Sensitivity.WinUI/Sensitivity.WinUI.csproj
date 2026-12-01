@@ -24,7 +24,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.6.5" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
     <Content Include="..\..\..\locales\**\*.json" Link="Resources\locales\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\..\assets\sensitivity-icon.png" Link="Assets\SensitivityIcon.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
