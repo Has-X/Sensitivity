@@ -26,7 +26,7 @@ It speaks the Mi Assistant ADB-like protocol directly over USB, validates offici
 
 ## Install
 
-Sensitivity is also available through Windows Package Manager:
+Sensitivity is available in WinGet:
 
 ```powershell
 winget install --id Chromatic.Sensitivity --exact --source winget
@@ -34,19 +34,6 @@ winget install --id Chromatic.Sensitivity --exact --source winget
 winget upgrade --id Chromatic.Sensitivity --exact --source winget
 ```
 
-The WinGet catalog currently offers v1.1.3. The [v1.2.0 update](https://github.com/microsoft/winget-pkgs/pull/481533)
-is pending Microsoft validation and review; use GitHub Releases for v1.2.0 now.
-
-## What changed in v1.2.0
-
-- Smaller self-contained Windows installers: x64 **68.1 → 52.1 MB** (23.5% smaller), ARM64 **65.5 → 49.8 MB** (23.9% smaller), comparing published v1.1.3 and v1.2.0 assets. Unused Windows App SDK components were removed; the required WinUI runtime remains included.
-- Firmware catalog discovery through XM Firmware Updater and miroms, plus additional exact-package download fallbacks and live mirror probes.
-- Automatic ZIP selection remains enabled by default, with a persistent setting to turn it off. Manual selections take priority.
-- Session logs and exportable bug-report bundles, with sensitive identifiers, tokens, paths, and signed URLs omitted.
-- Updated dependencies, recovery transport fixes, corrected validation JSON, and repaired language-picker labels.
-
-All six release platform builds passed. See the [release notes](https://github.com/Has-X/Sensitivity/releases/tag/v1.2.0)
-for validation results and remaining hardware/UI acceptance limits.
 
 ## Download from GitHub
 
@@ -183,7 +170,9 @@ Users and scripts moving from the older project should read [Migrating from MiAs
 - `doctor` reports setup problems without changing the ADB server unless explicitly requested.
 - Ctrl-C during sideload requests a graceful close after the current USB operation.
 
-Hardware behavior varies between recovery versions. Offline CI proves builds, parsing, crypto framing, and command behavior; it cannot prove a real flash. Please report the device codename, OS, recovery version, command output, and ROM filename when filing a hardware issue.
+Recovery behavior can vary between versions. When reporting a device issue,
+include the device codename, OS, recovery version, command output, and ROM
+filename.
 
 ## Firmware catalogs
 
@@ -199,7 +188,7 @@ review the operation timeline, then **Export bug report**. Attach the ZIP and
 describe the steps, expected result, and actual result. No developer build is
 needed. Reports omit serials, validation tokens, ROM paths, signed URLs, and raw
 protocol payloads. See [support logging](docs/SUPPORT_LOGGING.md) for retention,
-CLI logging, and the limits of these reports.
+CLI logging details.
 
 ## Development
 
@@ -219,7 +208,7 @@ cd fuzz
 cargo +nightly fuzz run adb-header
 ```
 
-Tagging a version such as `v1.2.0` builds self-contained Fluent 2 WinUI 3 applications and architecture-matched x64 and ARM64 Inno Setup installers for Windows, portable Linux and macOS applications, `SHA256SUMS`, and a GitHub Release.
+Tagging a version such as `vX.Y.Z` builds self-contained Fluent 2 WinUI 3 applications and architecture-matched x64 and ARM64 Inno Setup installers for Windows, portable Linux and macOS applications, `SHA256SUMS`, and a GitHub Release.
 
 The native process boundary, cancellation handshake, and machine-event schema are documented in [Native Windows architecture](docs/WINDOWS_ARCHITECTURE.md). Contributors should also follow the repository [engineering guide](AGENTS.md) and [design system](DESIGN.md).
 
