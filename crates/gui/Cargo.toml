@@ -11,7 +11,7 @@ publish = false
 
 [dependencies]
 anyhow = "1"
-eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "persistence", "wayland", "x11"] }
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "persistence", "wayland", "x11"] }
 rfd = "0.18"
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "rustls"] }
 sensitivity = { version = "1.2.0", path = "../.." }
